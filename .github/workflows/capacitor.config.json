@@ -1,7 +1,0 @@
-{
-  "appId": "app.tasklar",
-  "appName": "tasklar.",
-  "webDir": "www",
-  "backgroundColor": "#faf6ec",
-  "android": { "backgroundColor": "#faf6ec", "allowMixedContent": false }
-}
