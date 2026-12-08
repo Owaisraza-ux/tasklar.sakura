@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>tasklar. — Sakura Island</title>
+<meta name="claude:search" content="tasklar. is a student productivity app with tasks, a Pomodoro timer, study-hour analytics and a persistent Sakura Island that grows as you work. Tap through five tabs: Home, Timer, Tasks, Analytics and Profile. It has a calm Japanese garden look in ivory, pine green and cherry-blossom pink, similar to a Forest-style focus app.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Shippori+Mincho:wght@500;700&family=Noto+Sans+JP:wght@400;500&family=Noto+Sans+Kannada:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&text=tasklar.">
+<style>
+:root{--bg:#faf6ec;--card:#f1ead8;--ink:#1d1d1b;--mute:#7b7a72;--pine:#1f3a2e;--forest:#3f7a52;--sakura:#f2b3c6;--gold:#c9a24a;--line:rgba(60,50,30,.12);--sky1:#dfeee9;--sky2:#faf3e6;--mt:#a9bfb4;--water:#9cc4c9;--pond:#7fb2b8;--on:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14231c;--card:#1d3228;--ink:#f2eee2;--mute:#9fada4;--line:rgba(255,255,255,.1);--sky1:#2b4a45;--sky2:#4a5a55;--mt:#3d5f55;--water:#2f6068;--pond:#3a7078;--forest:#5fa377;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14231c;--card:#1d3228;--ink:#f2eee2;--mute:#9fada4;--line:rgba(255,255,255,.1);--sky1:#2b4a45;--sky2:#4a5a55;--mt:#3d5f55;--water:#2f6068;--pond:#3a7078;--forest:#5fa377;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.45 Inter,system-ui,'Noto Sans JP',sans-serif;position:relative}
+h1,h2,.logo{font-family:'Shippori Mincho',Georgia,serif;margin:0}
+h1{font-size:26px;margin:6px 0 10px}h2{font-size:18px;margin:18px 0 8px}
+main{max-width:480px;margin:0 auto;padding:14px 16px 96px}
+.card{background:var(--card);border-radius:18px;padding:14px;box-shadow:0 1px 3px rgba(0,0,0,.06);margin-bottom:12px}
+.row{display:flex;gap:10px;align-items:center}.sp{justify-content:space-between}.g{flex:1}
+.mute{color:var(--mute);font-size:13px}.big{font-size:24px;font-weight:600}
+.hd{display:flex;justify-content:space-between;align-items:center}.logo{font-size:20px;color:var(--forest)}
+.btn{border:0;border-radius:14px;background:var(--forest);color:#fff;padding:12px 18px;font:600 15px Inter,sans-serif;position:relative;overflow:hidden;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}.btn.sm{padding:7px 12px;font-size:13px}
+.btn:active::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(255,255,255,.4),transparent 70%);animation:rp .5s}
+@keyframes rp{from{opacity:1;transform:scale(.3)}to{opacity:0;transform:scale(1.6)}}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--pine);display:flex;justify-content:center;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
+nav div{display:flex;max-width:480px;width:100%}
+nav button{flex:1;background:0;border:0;color:#a9bdb2;font:500 11px Inter,sans-serif;padding:6px 0;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
+nav button.on{color:var(--sakura)}nav b{font-size:19px;font-weight:400}
+.isle{position:relative;border-radius:22px;overflow:hidden;background:linear-gradient(var(--sky1),var(--sky2));margin-bottom:12px}
+.isle.sun{background:linear-gradient(#ffd9c2,#fff1d8)}
+.isle svg{display:block;width:100%;height:auto}
+.chip{position:absolute;left:10px;top:10px;background:rgba(31,58,46,.82);color:#fff;border-radius:999px;padding:4px 10px;font-size:12px}
+.bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--forest),var(--sakura));border-radius:9px;transition:width .6s}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.grid3 .card{margin:0;padding:10px}
+.pt{position:absolute;top:-10px;width:9px;height:7px;background:var(--sakura);border-radius:60% 0 60% 0;animation:fall 8s linear infinite;opacity:.9;pointer-events:none}
+@keyframes fall{to{transform:translate(60px,260px) rotate(300deg);opacity:0}}
+.cl{animation:dr 30s ease-in-out infinite alternate}@keyframes dr{to{transform:translateX(40px)}}
+.wv{animation:wv 5s ease-in-out infinite alternate}@keyframes wv{to{transform:translateX(14px)}}
+.can{transform-origin:153px 170px;animation:sw 6s ease-in-out infinite alternate}@keyframes sw{to{transform:rotate(1.5deg)}}
+.koi{animation:kv 7s ease-in-out infinite alternate}@keyframes kv{to{transform:translateX(26px)}}
+.spark::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 42% 45%,rgba(255,240,200,.9),transparent 45%);animation:sp 1.6s ease-out forwards;pointer-events:none}
+@keyframes sp{from{opacity:1}to{opacity:0}}
+.ov{position:fixed;inset:0;z-index:20;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center}
+.bz{width:100%;max-width:480px;position:relative;overflow:hidden;border-radius:22px;background:linear-gradient(var(--sky1),var(--sky2))}
+.bz svg{display:block;width:100%;animation:zm 4.5s ease-in-out forwards;transform-origin:42% 60%}
+@keyframes zm{to{transform:scale(1.7)}}
+.bl .cn{animation:bm 4s forwards}@keyframes bm{0%,40%{fill:#78a266}100%{fill:#f2b3c6}}
+.bz p,.ov p{font-family:'Shippori Mincho',serif;font-size:24px;opacity:0;animation:fi 1s 3s forwards}@keyframes fi{to{opacity:1}}
+body.rm *,body.rm *::before,body.rm *::after{animation:none!important;transition:none!important}
+body.rm .bz p,body.rm .ov p{opacity:1}body.rm .bl .cn{fill:#f2b3c6}
+.ring{position:relative;width:240px;height:240px;margin:10px auto}.ring svg{transform:rotate(-90deg)}
+.ring .t{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:54px;font-weight:500;font-variant-numeric:tabular-nums}
+.seg{display:flex;background:var(--line);border-radius:12px;padding:3px;margin-bottom:8px}.seg button{flex:1;border:0;background:0;color:var(--ink);padding:8px;border-radius:10px;font:500 13px Inter,sans-serif;cursor:pointer}.seg .on{background:var(--bg);box-shadow:0 1px 2px rgba(0,0,0,.1)}
+.tk{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.tk:last-child{border:0}
+.ck{width:26px;height:26px;border-radius:50%;border:2px solid var(--forest);background:0;color:#fff;font-size:14px;flex:none;cursor:pointer}.ck.d{background:var(--forest)}
+.done .tt{text-decoration:line-through;color:var(--mute)}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px}
+input,select{font:inherit;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+label{display:block;font-size:13px;color:var(--mute);margin:8px 0 3px}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:15;display:flex;align-items:flex-end;justify-content:center}.sheet .card{width:100%;max-width:480px;border-radius:22px 22px 0 0;margin:0;background:var(--bg)}
+.bars{display:flex;gap:6px;align-items:flex-end;height:120px}.bars div{flex:1;text-align:center;font-size:11px;color:var(--mute);display:flex;flex-direction:column;justify-content:flex-end;height:100%}.bars i{display:block;background:var(--forest);border-radius:6px 6px 2px 2px;min-height:2px;margin-bottom:3px}
+.hm{display:grid;grid-template-columns:repeat(14,1fr);gap:4px}.hm i{aspect-ratio:1;border-radius:4px;background:var(--line)}.hm .a1{background:#bcd8c4}.hm .a2{background:var(--forest)}.hm .a3{background:var(--sakura)}
+.tg{width:46px;height:28px;border-radius:20px;background:var(--line);border:0;position:relative;cursor:pointer;flex:none}.tg::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .2s}.tg.on{background:var(--forest)}.tg.on::after{left:21px}
+.toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--pine);color:#fff;padding:10px 16px;border-radius:14px;z-index:30;font-size:14px;max-width:88%;text-align:center}
+.dec{display:flex;gap:8px;overflow-x:auto}.dec div{flex:none;width:96px;text-align:center;font-size:12px;padding:8px;border-radius:14px;background:var(--card)}.dec .lk{opacity:.45}.dec b{font-size:24px;display:block}
+.k{font-family:'Noto Sans JP',sans-serif;color:var(--sakura);font-size:12px}
+.wm{font-family:'Yuji Syuku','Shippori Mincho',Georgia,serif;font-weight:400;font-size:28px;letter-spacing:.06em;line-height:1}
+.tk .g{min-width:0;overflow-wrap:anywhere}.tk .btn.sm{padding:6px 10px;font-size:12px}.btn:disabled{opacity:.4}.btn.alt.on{background:var(--forest);color:#fff;border-color:var(--forest)}
+.sheet .card{max-height:92vh;overflow:auto}
+nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}.cal>span{font-size:11px;color:var(--mute)}
+.cd{position:relative;aspect-ratio:1;border:0;padding:0;border-radius:50%;background:conic-gradient(var(--c,var(--forest)) calc(var(--p)*1%),var(--line) 0);cursor:pointer;color:var(--ink)}
+.cd::before{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--card)}
+.cd b{position:relative;font:500 12px Inter,sans-serif}.cd.td b{color:var(--forest);font-weight:700}.cd.sel{box-shadow:0 0 0 2px var(--sakura)}
+.pill{display:inline-block;background:var(--line);border-radius:999px;padding:2px 9px;font-size:12px;margin:2px 4px 2px 0}
+.ring{width:min(240px,72vw);height:min(240px,72vw)}.ring svg{width:100%;height:100%}
+.ring .t{font-size:min(46px,13.5vw);line-height:1;gap:6px;padding:0 20%;text-align:center}.ring .t .mute{font-size:min(11px,3.2vw)!important;line-height:1.25}
+.isle.night{background:linear-gradient(#0f2040,#34496b)}.isle.dusk{background:linear-gradient(#e9a07a,#ffe2c0)}
+.pt.lf{background:#d98336}.pt.sn{width:6px;height:6px;border-radius:50%;background:#fff}.pt.rn{width:1.5px;height:14px;border-radius:0;background:rgba(190,215,240,.85);animation-name:rain}
+@keyframes rain{to{transform:translate(-14px,280px);opacity:.2}}
+.bd{animation:bdf 22s linear infinite}@keyframes bdf{from{transform:translate(-30px,40px)}to{transform:translate(390px,18px)}}
+.bf{animation:bff 9s ease-in-out infinite alternate}@keyframes bff{0%{transform:translate(110px,140px)}50%{transform:translate(150px,118px)}100%{transform:translate(200px,148px)}}
+.chip.r{left:auto;right:10px;text-transform:capitalize}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.55;background:radial-gradient(circle at 92% 72px,rgba(242,179,198,.3) 0 52px,transparent 53px),radial-gradient(circle at 92% 72px,transparent 0 62px,rgba(63,122,82,.18) 63px 64px,transparent 65px),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .28 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:200px;z-index:-1;pointer-events:none;opacity:.16;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='20' viewBox='0 0 40 20'%3E%3Cg fill='none' stroke='%233f7a52' stroke-width='1'%3E%3Ccircle cx='0' cy='20' r='19'/%3E%3Ccircle cx='0' cy='20' r='13'/%3E%3Ccircle cx='0' cy='20' r='7'/%3E%3Ccircle cx='40' cy='20' r='19'/%3E%3Ccircle cx='40' cy='20' r='13'/%3E%3Ccircle cx='40' cy='20' r='7'/%3E%3Ccircle cx='20' cy='10' r='19'/%3E%3Ccircle cx='20' cy='10' r='13'/%3E%3Ccircle cx='20' cy='10' r='7'/%3E%3C/g%3E%3C/svg%3E");-webkit-mask-image:linear-gradient(to top,#000,transparent);mask-image:linear-gradient(to top,#000,transparent)}
+</style></head><body>
+<div id="app"></div><div id="ovl"></div><div id="toast"></div>
+<script>
+const K='tasklar.v1',W={tasks:40,study:40,consistency:20},TH=[0,60,180,400,800];
+const NAMES=['The Beginning','First Growth','Awakening','Full Bloom','Flourishing'];
+const D={presets:[[25,5,15],[50,10,20],[15,3,10]],awake:false,season:'auto',tod:'auto',wx:'auto',sub:'',born:'',name:'',goal:120,taskTarget:3,focus:25,short:5,long:15,sound:true,notify:false,reduce:false,theme:'auto',onboarded:false,tasks:[],sessions:[],maxXp:0,stage:1,unl:[],lastSeen:'',tab:'home'};
+let S;try{S=Object.assign({},D,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){S=Object.assign({},D)}
+const save=()=>{try{S.tm={mode:T.mode,run:T.run,end:T.end,left:T.left};localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const p2=n=>String(n).padStart(2,'0'),dk=d=>{d=new Date(d);return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())},today=()=>dk(Date.now());
+const hm=m=>{m=Math.round(m);const r=m%60;return m>=60?Math.floor(m/60)+'h'+(r?' '+r+'m':''):m+'m'};
+let UI={filter:'open',sheet:null,del:null,range:'day',bloom:false,spark:false,welcome:true,cal:null,sel:null,gap:false};
+let T=Object.assign({mode:'focus',run:false,end:0,left:S.focus*60},S.tm||{});
+const rm=()=>S.reduce||matchMedia('(prefers-reduced-motion:reduce)').matches;
+let tt;function toast(m){const t=$('#toast');t.innerHTML='<div class="toast">'+esc(m)+'</div>';clearTimeout(tt);tt=setTimeout(()=>{t.innerHTML=''},3200)}
+/* ---------- Island Growth Engine ---------- */
+function agg(){const by={},g=d=>by[d]||(by[d]={t:0,m:0});
+S.tasks.forEach(t=>{if(t.firstDone)g(dk(t.firstDone)).t++});S.sessions.forEach(s=>g(dk(s.ts)).m+=s.min);return by}
+const score=d=>Math.min(1,d.t/S.taskTarget)*W.tasks+Math.min(1,d.m/S.goal)*W.study+((d.t||d.m)?W.consistency:0);
+function info(){const by=agg();let x=0,tm=0,td=0;for(const k in by){x+=score(by[k]);tm+=by[k].m;td+=by[k].t}
+x=Math.round(x);if(x>S.maxXp)S.maxXp=x;x=S.maxXp;let st=1;TH.forEach((v,i)=>{if(x>=v)st=i+1});
+const ad=Object.keys(by).length,lvl=st<5?st:5+Math.floor((x-800)/400),lo=st<5?TH[st-1]:800+(lvl-5)*400,hi=st<5?TH[st]:lo+400;
+const DEC=[{id:'torii',n:'Torii gate',e:'⛩',d:'5 hours studied',ok:tm>=300},{id:'bridge',n:'Wooden bridge',e:'🌉',d:'10 tasks done',ok:td>=10},{id:'lantern',n:'Stone lantern',e:'🏮',d:'3 active days',ok:ad>=3},{id:'tea',n:'Tea house',e:'🍵',d:'400 island points',ok:x>=400},{id:'bamboo',n:'Bamboo grove',e:'🎋',d:'10 focus sessions',ok:S.sessions.length>=10},{id:'house',n:'Village house',e:'🏡',d:'7 active days',ok:ad>=7}];
+DEC.forEach(d=>{if(d.ok&&!S.unl.includes(d.id))S.unl.push(d.id)});
+return{by,x,st,lvl,lo,hi,tm,td,ad,DEC,u:new Set(S.unl)}}
+function afterChange(msg){const o=S.stage,ou=S.unl.length,i=info();save();
+if(msg)toast(msg);UI.spark=true;setTimeout(()=>{UI.spark=false;if(S.tab==='home')render()},1700);
+if(i.st>o){S.stage=i.st;save();UI.bloom=true;toast('Your island reached stage '+i.st+': '+NAMES[Math.min(i.st,5)-1])}
+else if(S.unl.length>ou)toast('New decoration unlocked on your island')
+render()}
+/* ---------- Island art ---------- */
+function petals(n,c=''){let s='';for(let i=0;i<n;i++)s+=`<i class="pt ${c}" style="left:${Math.round(i*97/n+2)}%;animation-delay:-${(i*1.1).toFixed(1)}s;animation-duration:${c==='rn'?(1+i%3*.3).toFixed(1):6+i%4}s"></i>`;return s}
+function island(st,u){const ev=env(),SE=ev.se,h=[20,30,42,52,62][st-1],r=[12,18,24,30,36][st-1],cy=172-h,col=SE==='summer'?'#4f8f4a':SE==='autumn'?'#d98336':SE==='winter'?'#e8e4dc':st<3?'#6a9a5b':st==3?'#86ab72':'#f2b3c6',gr=SE==='autumn'?['#a9a24f','#bdb45a']:SE==='winter'?['#dfe8e8','#eef3f3']:SE==='summer'?['#5d9a45','#6fae55']:['#6fa05e','#7fb06b'];
+let s=`<svg viewBox="0 0 360 230" role="img" aria-label="Sakura Island stage ${st}">${ev.tod==='night'?STARS:''}<path d="M0 150L60 98L100 130L150 82L210 140L260 104L320 135L360 112V160H0Z" fill="var(--mt)"/><path d="M0 155L90 120L170 150L250 118L360 150V165H0Z" fill="var(--mt)" opacity=".6"/>
+<g class="cl"><ellipse cx="70" cy="38" rx="30" ry="9" fill="#fff" opacity=".7"/><ellipse cx="92" cy="32" rx="20" ry="8" fill="#fff" opacity=".7"/></g><g class="cl" style="animation-duration:40s"><ellipse cx="260" cy="55" rx="26" ry="8" fill="#fff" opacity=".6"/></g>
+<rect y="150" width="360" height="80" fill="var(--water)"/><g class="wv" stroke="#fff" stroke-width="1.5" fill="none" opacity=".5"><path d="M20 195q15-6 30 0t30 0"/><path d="M270 205q15-6 30 0t30 0"/><path d="M180 218q15-6 30 0t30 0"/></g>
+<ellipse cx="180" cy="188" rx="122" ry="26" fill="#8a6d4b"/><ellipse cx="180" cy="176" rx="120" ry="28" fill="${gr[0]}"/><ellipse cx="180" cy="172" rx="108" ry="22" fill="${gr[1]}"/>
+<g fill="#d3ccbb"><ellipse cx="165" cy="188" rx="7" ry="2.5"/><ellipse cx="182" cy="192" rx="7" ry="2.5"/><ellipse cx="200" cy="188" rx="6" ry="2.3"/></g>`;
+if(st>=3)s+=`<ellipse cx="212" cy="180" rx="${st>=4?36:26}" ry="8" fill="var(--pond)"/>`;
+if(st>=4)s+=`<ellipse class="koi" cx="195" cy="180" rx="5" ry="2" fill="#f08a4b"/><ellipse class="koi" style="animation-delay:-3s" cx="205" cy="183" rx="4" ry="1.8" fill="#fff"/>`;
+if(st>=2){const full=st>=5||u.has('bridge');s+=full?`<path d="M182 178Q212 158 244 178" stroke="#8b5a3c" stroke-width="5" fill="none"/>`:`<path d="M182 178Q196 168 208 169" stroke="#8b5a3c" stroke-width="5" fill="none"/>`}
+if(st>=3||u.has('lantern'))s+=`<g fill="#b9b3a3"><rect x="107" y="162" width="6" height="12"/><rect x="103" y="156" width="14" height="7" fill="#e8e0c6"/><path d="M101 156L110 148L119 156Z"/></g>`;
+if(u.has('torii'))s+=`<g fill="#b5483a"><rect x="62" y="152" width="4" height="26"/><rect x="82" y="152" width="4" height="26"/><rect x="57" y="150" width="34" height="4"/><rect x="61" y="158" width="26" height="3"/></g>`;
+if(st>=4||u.has('tea'))s+=`<g><path d="M250 156L274 140L298 156Z" fill="#7a4b34"/><rect x="254" y="156" width="3" height="20" fill="#8b5a3c"/><rect x="291" y="156" width="3" height="20" fill="#8b5a3c"/><rect x="257" y="162" width="34" height="14" fill="#f1e6cd" opacity=".8"/></g>`;
+s+=`<path d="M147 176Q151 ${176-h/2} 150 ${172-h}L157 ${172-h}Q156 ${176-h/2} 160 176Z" fill="#6b4a33"/><g class="can"><circle class="cn" cx="153" cy="${cy}" r="${r}" fill="${col}"/><circle class="cn" cx="${153-r*.7}" cy="${cy+r*.35}" r="${r*.7}" fill="${col}"/><circle class="cn" cx="${153+r*.7}" cy="${cy+r*.35}" r="${r*.7}" fill="${col}"/>${st>=4?`<circle class="cn" cx="153" cy="${cy-r*.6}" r="${r*.7}" fill="${col}"/>`:''}`;
+if(st==3&&SE==='spring')s+=`<g fill="#f2b3c6"><circle cx="146" cy="${cy-6}" r="3"/><circle cx="160" cy="${cy+2}" r="3"/><circle cx="150" cy="${cy+10}" r="3"/></g>`;
+let x='';const nt=ev.tod==='night';
+if(!nt&&st>=2)x+='<g class="bd"><path d="M0 0q4-5 8 0q4-5 8 0" stroke="#3b4a44" fill="none" stroke-width="1.4"/></g><g class="bd" style="animation-delay:-11s;animation-duration:30s"><path d="M0 0q3-4 6 0q3-4 6 0" stroke="#3b4a44" fill="none" stroke-width="1.2"/></g>';
+if(ev.tod==='day'&&st>=3&&(SE==='spring'||SE==='summer'))x+='<g class="bf"><circle r="2.6" fill="#f6a8c0"/><circle cx="3.4" r="2.6" fill="#f6c27a"/></g><g class="bf" style="animation-delay:-5s"><circle r="2.2" fill="#f6c27a"/><circle cx="3" r="2.2" fill="#9ec5f0"/></g>';
+if(u.has('bamboo'))x+=`<ellipse cx="32" cy="203" rx="30" ry="8" fill="#8a6d4b"/><ellipse cx="32" cy="199" rx="28" ry="7" fill="${gr[0]}"/><g stroke="#5c8f4f" stroke-width="3" stroke-linecap="round"><path d="M20 198V168M30 198V160M40 198V170M48 199V176"/></g><g fill="#7fb06b"><ellipse cx="20" cy="170" rx="5" ry="2"/><ellipse cx="30" cy="162" rx="5" ry="2"/><ellipse cx="40" cy="172" rx="5" ry="2"/></g>`;
+if(u.has('house'))x+=`<ellipse cx="328" cy="205" rx="30" ry="8" fill="#8a6d4b"/><ellipse cx="328" cy="201" rx="28" ry="7" fill="${gr[0]}"/><rect x="313" y="182" width="30" height="18" fill="#efe3c8"/><path d="M308 184L328 168L348 184Z" fill="#6b4a33"/><rect x="324" y="188" width="8" height="12" fill="#8b5a3c"/><rect x="316" y="188" width="6" height="6" fill="#ffe08a"/>`;
+if(ev.wx==='rain')x+='<rect width="360" height="230" fill="#5a6b78" opacity=".2"/>';
+if(ev.tod==='dusk')x+='<rect width="360" height="230" fill="#ff9a5a" opacity=".14"/>';
+if(nt){x+='<rect width="360" height="230" fill="#0c1a38" opacity=".45"/>';if(st>=3||u.has('lantern'))x+='<circle cx="110" cy="158" r="16" fill="#ffd27a" opacity=".55"/>';if(st>=4||u.has('tea'))x+='<circle cx="274" cy="160" r="18" fill="#ffd27a" opacity=".45"/>';if(u.has('house'))x+='<rect x="316" y="188" width="6" height="6" fill="#ffd27a"/>'}
+return s+'</g>'+x+'</svg>'}
+/* ---------- Views ---------- */
+const PR={high:['#c0504d','High'],med:['#c9a24a','Medium'],low:['#6fa05e','Low']};
+function taskRow(t){const p=PR[t.pri||'med'];return`<div class="tk ${t.done?'done':''}"><button class="ck ${t.done?'d':''}" data-act="tog" data-id="${t.id}" aria-label="Complete task">${t.done?'✓':''}</button><div class="g"><div class="tt">${esc(t.title)}</div><div class="mute"><span class="dot" style="background:${p[0]}"></span>${p[1]}${t.subj?' · '+esc(t.subj):''}${t.due?' · due '+fd(t.due):''}</div></div><button class="btn alt sm" data-act="edit" data-id="${t.id}">Edit</button><button class="btn alt sm" data-act="del" data-id="${t.id}">${UI.del===t.id?'Sure?':'✕'}</button></div>`}
+function home(){const i=info(),by=i.by[today()]||{t:0,m:0},sc=Math.round(score(by)),pct=Math.min(100,(i.x-i.lo)/(i.hi-i.lo)*100);
+const open=S.tasks.filter(t=>!t.done).sort((a,b)=>(a.due||'9')<(b.due||'9')?-1:1).slice(0,4);
+const gap=UI.gap;
+return`<div class="hd"><span class="logo wm">tasklar<span style="color:var(--sakura)">.</span></span><span class="k">桜 Sakura Island</span></div>
+${gap&&UI.welcome?'<div class="card">🌅 Welcome back. Your island is right where you left it, and it’s ready to grow again.</div>':''}
+<h1>${S.name?esc(S.name)+', your':'Your'} island is growing.</h1>
+<div class="isle ${gap?'sun':''} ${env().tod} ${UI.spark?'spark':''}">${island(i.st,i.u)}${fx(i.st)}<span class="chip">Level ${i.lvl} · ${NAMES[i.st-1]}</span><span class="chip r">${SN[env().se]} · ${env().tod}</span></div>
+<div class="card"><div class="row sp"><b>Island growth</b><span class="mute">${i.x} pts</span></div><div class="bar" style="margin:8px 0"><i style="width:${pct}%"></i></div><div class="row" style="gap:5px;margin-bottom:6px">${NAMES.map((n,k)=>`<span class="pill" title="${n}" style="margin:0;${k<i.st?'background:var(--forest);color:#fff':''}">${k+1}</span>`).join('')}</div><div class="mute">${i.hi-i.x} points to the next level. Missed days never shrink your island.</div></div>
+<div class="grid3"><div class="card"><div class="mute">Study</div><div class="big">${hm(by.m)}</div><div class="mute">of ${hm(S.goal)}</div></div><div class="card"><div class="mute">Tasks</div><div class="big">${by.t}</div><div class="mute">of ${S.taskTarget}</div></div><div class="card"><div class="mute">Today</div><div class="big">${sc}</div><div class="mute">of 100</div></div></div>
+<div class="row" style="margin:12px 0"><button class="btn g" data-act="tab" data-t="timer">Start focus</button><button class="btn alt" data-act="bloom">Replay bloom</button></div>
+<h2>Today’s tasks</h2><div class="card">${open.length?open.map(taskRow).join(''):'<div class="mute">Nothing pending. Add a task or enjoy the calm.</div>'}</div>
+<h2>Locations and decorations</h2><div class="dec">${i.DEC.map(d=>`<div class="${i.u.has(d.id)?'':'lk'}"><b>${d.e}</b>${d.n}<br><span class="mute">${i.u.has(d.id)?'Unlocked':d.d}</span></div>`).join('')}</div>
+<p class="mute" style="text-align:center;margin-top:18px">Focus on your goals. Grow your world. · <span class="k" style="font-family:'Noto Sans Kannada','Noto Sans JP',sans-serif;font-size:13px">ನಿಮ್ಮ ಕೈಲಾದಷ್ಟು ಮಾಡಿ</span></p>`}
+function ring(){const r=100,c=2*Math.PI*r,total=(T.mode==='focus'?S.focus:T.mode==='short'?S.short:S.long)*60;return{c,total,off:c*(1-T.left/total)}}
+const mmss=s=>p2(Math.floor(s/60))+':'+p2(s%60);
+function timer(){const q=ring(),recent=S.sessions.slice(-5).reverse(),tdm=(info().by[today()]||{m:0}).m;
+return`<div class="hd"><span class="logo">Focus</span><span class="k">集中</span></div>
+<div class="seg" style="margin-top:12px">${[['focus','Focus'],['short','Short break'],['long','Long break']].map(a=>`<button class="${T.mode===a[0]?'on':''}" data-act="mode" data-m="${a[0]}">${a[1]}</button>`).join('')}</div>
+<div class="row" style="justify-content:center;margin:4px 0 2px">${[-5,-1].map(n=>`<button class="btn alt sm" data-act="dur" data-n="${n}">${n}</button>`).join('')}<b style="min-width:84px;text-align:center">${S[T.mode]} min</b>${[1,5].map(n=>`<button class="btn alt sm" data-act="dur" data-n="${n}">+${n}</button>`).join('')}</div>
+<div class="row" style="flex-wrap:wrap;justify-content:center;gap:6px;margin:8px 0 0">${S.presets.map((p,k)=>`<span class="row" style="gap:0"><button class="btn alt sm${p[0]===S.focus&&p[1]===S.short&&p[2]===S.long?' on':''}" data-act="pre" data-k="${k}">${p[0]}/${p[1]}/${p[2]}</button><button class="btn alt sm" data-act="prex" data-k="${k}" aria-label="Remove timing">×</button></span>`).join('')}<button class="btn alt sm" data-act="savepre">+ Save timing</button></div>
+<div class="mute" style="text-align:center;margin-top:4px">Saved timings: focus / short break / long break, in minutes</div>
+<div class="ring"><svg width="240" height="240" viewBox="0 0 240 240"><circle cx="120" cy="120" r="100" fill="none" stroke="var(--line)" stroke-width="10"/><circle id="arc" cx="120" cy="120" r="100" fill="none" stroke="${T.mode==='focus'?'var(--sakura)':'var(--forest)'}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${q.c}" stroke-dashoffset="${q.off}"/></svg><div class="t"><span id="tm">${mmss(T.left)}</span><span class="mute" style="font-size:13px">${T.mode==='focus'?'🌸 Every focused minute counts':'Rest and breathe'}</span></div></div>
+<input list="subs" data-set="sub" value="${esc(S.sub||'')}" placeholder="Subject for this session (optional)" style="margin-bottom:10px"><datalist id="subs">${[...new Set(S.tasks.map(t=>t.subj).filter(Boolean))].map(s=>`<option value="${esc(s)}">`).join('')}</datalist>
+<div class="row" style="justify-content:center;margin:6px 0 14px"><button class="btn" id="go" data-act="go" style="min-width:120px">${T.run?'Pause':'Start'}</button><button class="btn alt" data-act="reset">Reset</button></div>
+<div class="card"><div class="row sp"><b>Focused today</b><span>${hm(tdm)}</span></div></div>
+<h2>Session history</h2><div class="card">${recent.length?recent.map(s=>`<div class="row sp tk"><span>${new Date(s.ts).toLocaleString([], {month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'})}</span><b>${s.min} min</b></div>`).join(''):'<div class="mute">No sessions yet. Your first one will grow a new leaf.</div>'}</div>`}
+function tasks(){const td=today(),f=UI.filter,list=S.tasks.filter(t=>f==='open'?!t.done:f==='done'?t.done:true).sort((a,b)=>(a.due||'9')<(b.due||'9')?-1:(a.due||'9')>(b.due||'9')?1:0),done=S.tasks.filter(t=>t.done).length;
+return`<div class="hd"><span class="logo">Tasks</span><button class="btn sm" data-act="add">+ New task</button></div>
+<div class="card" style="margin-top:12px"><div class="row sp"><span>${done} of ${S.tasks.length} completed</span><span class="mute">${S.tasks.length?Math.round(done/S.tasks.length*100):0}%</span></div><div class="bar" style="margin-top:8px"><i style="width:${S.tasks.length?done/S.tasks.length*100:0}%"></i></div></div>
+<div class="seg">${[['open','To do'],['done','Done'],['all','All']].map(a=>`<button class="${f===a[0]?'on':''}" data-act="flt" data-f="${a[0]}">${a[1]}</button>`).join('')}</div>
+<div class="card">${list.length?list.map(taskRow).join(''):'<div class="mute">Nothing here yet.</div>'}</div>`}
+function stats(){const i=info(),R=UI.range,now=new Date(new Date().setHours(12,0,0,0)),b=[];
+if(R==='day')for(let n=6;n>=0;n--){const d=new Date(now-n*864e5);b.push([['Su','Mo','Tu','We','Th','Fr','Sa'][d.getDay()],(i.by[dk(d)]||{m:0}).m])}
+else if(R==='week')for(let n=7;n>=0;n--){let m=0;for(let k=0;k<7;k++)m+=(i.by[dk(now-(n*7+k)*864e5)]||{m:0}).m;b.push(['W'+(8-n),m])}
+else for(let n=5;n>=0;n--){const d=new Date(now.getFullYear(),now.getMonth()-n,1),pre=d.getFullYear()+'-'+p2(d.getMonth()+1);let m=0;for(const k in i.by)if(k.startsWith(pre))m+=i.by[k].m;b.push([d.toLocaleString([], {month:'short'}),m])}
+const mx=Math.max(1,...b.map(a=>a[1])),w=(o)=>{let m=0;for(let k=o;k<o+7;k++)m+=(i.by[dk(now-k*864e5)]||{m:0}).m;return m},a=w(0),p=w(7);
+const hist=[];const keys=Object.keys(i.by).sort();for(let n=13;n>=0;n--){const d=dk(now-n*864e5);let c=0;for(const k of keys)if(k<=d)c+=score(i.by[k]);hist.push([d.slice(8),Math.round(c)])}const hx=Math.max(1,...hist.map(a=>a[1]));
+
+return`<div class="hd"><span class="logo">Insights</span><span class="k">分析</span></div>
+<div class="grid3" style="margin:12px 0"><div class="card"><div class="mute">Hours</div><div class="big">${(i.tm/60).toFixed(1)}</div></div><div class="card"><div class="mute">Tasks</div><div class="big">${i.td}</div></div><div class="card"><div class="mute">Sessions</div><div class="big">${S.sessions.length}</div></div></div>
+<div class="card"><div class="seg">${[['day','Daily'],['week','Weekly'],['month','Monthly']].map(a=>`<button class="${R===a[0]?'on':''}" data-act="rng" data-r="${a[0]}">${a[1]}</button>`).join('')}</div><div class="bars">${b.map(a=>`<div><i style="height:${a[1]/mx*90}px"></i>${a[0]}<br>${a[1]?(a[1]/60).toFixed(1)+'h':'–'}</div>`).join('')}</div></div>
+<div class="card"><b>Trend</b><div class="mute">${a>p&&p>0?'Up '+Math.round((a-p)/p*100)+'% on the previous week. Lovely.':a>0?'You studied '+hm(a)+' this week. Steady wins.':'A fresh week is a good time to begin again.'}</div></div>
+${tracker(i)}${cal(i)}
+<div class="card"><b>Island growth · 14 days</b><div class="bars" style="margin-top:8px">${hist.map(a=>`<div><i style="height:${a[1]/hx*80}px;background:var(--sakura)"></i>${a[0]}</div>`).join('')}</div></div>`}
+const fd=s=>new Date(s+'T12:00').toLocaleDateString([], {month:'short',day:'numeric'});
+const IC={home:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>',timer:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>',tasks:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1.5 1.5L7 5M3.5 12l1.5 1.5L7 11M3.5 18l1.5 1.5L7 17"/>',stats:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',profile:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>'};
+function cal(i){const t=new Date(),c=UI.cal||(UI.cal=new Date(t.getFullYear(),t.getMonth(),1)),y=c.getFullYear(),m=c.getMonth(),td=today(),cur=y===t.getFullYear()&&m===t.getMonth(),n=new Date(y,m+1,0).getDate(),pre=y+'-'+p2(m+1);
+let cells='',ad=0,mm=0,mt=0;for(let k=new Date(y,m,1).getDay();k>0;k--)cells+='<span></span>';
+for(let d=1;d<=n;d++){const key=pre+'-'+p2(d),v=i.by[key],s=v?Math.round(score(v)):0;if(v){ad++;mm+=v.m;mt+=v.t}
+cells+=`<button class="cd${key===td?' td':''}${key===UI.sel?' sel':''}" data-act="day" data-d="${key}" aria-label="${key}" style="--p:${s};--c:${s>=100?'var(--sakura)':'var(--forest)'}"><b>${d}</b></button>`}
+const sk=UI.sel||(cur?td:''),v=i.by[sk]||{t:0,m:0},done=S.tasks.filter(x=>x.firstDone&&dk(x.firstDone)===sk),due=S.tasks.filter(x=>x.due===sk&&!x.done),ns=S.sessions.filter(x=>dk(x.ts)===sk).length,sc=Math.round(score(v));
+return`<h2>Calendar</h2><div class="card"><div class="row sp"><button class="btn alt sm" data-act="mo" data-n="-1" aria-label="Previous month">‹</button><b>${c.toLocaleString([], {month:'long',year:'numeric'})}</b><button class="btn alt sm" data-act="mo" data-n="1" ${cur?'disabled':''} aria-label="Next month">›</button></div>
+<div class="mute" style="text-align:center;margin:4px 0 10px">${ad} active days · ${hm(mm)} studied · ${mt} tasks</div>
+<div class="cal">${['S','M','T','W','T','F','S'].map(x=>`<span>${x}</span>`).join('')}${cells}</div>
+<div class="mute" style="margin-top:10px">Each ring fills with that day’s progress out of 100. Rest days are part of the journey.</div>
+${sk?`<div style="border-top:1px solid var(--line);margin-top:12px;padding-top:10px"><div class="row sp"><b>${new Date(sk+'T12:00').toLocaleDateString([], {weekday:'long',month:'long',day:'numeric'})}</b><span>${sc}/100</span></div><div class="bar" style="margin:8px 0"><i style="width:${sc}%"></i></div><div class="mute">${hm(v.m)} studied · ${ns} session${ns===1?'':'s'} · ${v.t} task${v.t===1?'':'s'} done</div>${done.map(x=>`<span class="pill">✓ ${esc(x.title)}</span>`).join('')}${due.map(x=>`<span class="pill">Due: ${esc(x.title)}</span>`).join('')}</div>`:'<div class="mute" style="margin-top:12px">Tap a day to see its progress.</div>'}</div>`}
+const SN={spring:'Spring',summer:'Summer',autumn:'Autumn',winter:'Winter'};
+const STARS='<g fill="#fff"><circle cx="40" cy="30" r="1.3"/><circle cx="90" cy="60" r="1"/><circle cx="140" cy="25" r="1.4"/><circle cx="200" cy="55" r="1"/><circle cx="250" cy="20" r="1.3"/><circle cx="330" cy="70" r="1"/><circle cx="20" cy="90" r="1"/><circle cx="175" cy="90" r="1"/></g><circle cx="300" cy="38" r="11" fill="#f5efd2"/>';
+function env(){const n=new Date(),mo=n.getMonth(),h=n.getHours();let se=S.season,tod=S.tod,wx=S.wx;
+if(se==='auto')se=mo>=2&&mo<=4?'spring':mo>=5&&mo<=7?'summer':mo>=8&&mo<=10?'autumn':'winter';
+if(tod==='auto')tod=h>=19||h<6?'night':(h>=17||h<7)?'dusk':'day';
+if(wx==='auto')wx=se==='winter'?'snow':se==='spring'?'petals':se==='autumn'?'leaves':'clear';
+return{se,tod,wx}}
+function fx(st){const w=env().wx;return w==='clear'?'':w==='petals'?petals(st>=3?10:6):w==='leaves'?petals(8,'lf'):w==='snow'?petals(14,'sn'):petals(18,'rn')}
+function tracker(i){const td=i.by[today()]||{m:0},sm={},n=S.sessions.length,now=new Date();S.sessions.forEach(s=>{const k=s.sub||'General';sm[k]=(sm[k]||0)+s.min});
+const ent=Object.entries(sm).sort((a,b)=>b[1]-a[1]),mx=Math.max(1,...ent.map(e=>e[1])),pre=now.getFullYear()+'-'+p2(now.getMonth()+1);let wk=0,mo=0;
+for(let k=0;k<7;k++)wk+=(i.by[dk(new Date(now.getFullYear(),now.getMonth(),now.getDate()-k))]||{m:0}).m;for(const k in i.by)if(k.startsWith(pre))mo+=i.by[k].m;
+const gp=Math.min(100,td.m/S.goal*100),lg=Math.max(0,...S.sessions.map(s=>s.min)),hist=S.sessions.slice(-8).reverse();
+return`<h2>Study tracker</h2><div class="card"><div class="row sp"><span class="mute">Total hours studied</span><b class="big">${(i.tm/60).toFixed(1)} h</b></div></div>
+<div class="card"><div class="row sp"><b>Daily goal</b><span>${hm(td.m)} / ${hm(S.goal)}</span></div><div class="bar" style="margin:8px 0"><i style="width:${gp}%"></i></div><div class="mute">${td.m>=S.goal?'Goal reached. Well done.':hm(S.goal-td.m)+' to go today. You can change the goal in Profile.'}</div></div>
+<div class="grid3"><div class="card"><div class="mute">This week</div><div class="big">${hm(wk)}</div></div><div class="card"><div class="mute">This month</div><div class="big">${hm(mo)}</div></div><div class="card"><div class="mute">Active days</div><div class="big">${i.ad}</div></div></div>
+<div class="card" style="margin-top:12px"><b>Subject-wise hours</b>${ent.length?ent.map(e=>`<div class="row sp" style="margin-top:8px"><span style="width:84px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(e[0])}</span><div class="bar g"><i style="width:${e[1]/mx*100}%"></i></div><span class="mute" style="width:48px;text-align:right">${hm(e[1])}</span></div>`).join(''):'<div class="mute" style="margin-top:6px">Add a subject on the Timer screen to see it here.</div>'}</div>
+<div class="card"><b>Focus session statistics</b><div class="grid3" style="margin-top:8px"><div><div class="mute">Sessions</div><div class="big">${n}</div></div><div><div class="mute">Average</div><div class="big">${n?Math.round(i.tm/n):0}m</div></div><div><div class="mute">Longest</div><div class="big">${lg}m</div></div></div></div>
+<div class="card"><b>Study history</b>${hist.length?hist.map(s=>`<div class="row sp tk"><span>${new Date(s.ts).toLocaleDateString([], {month:'short',day:'numeric'})} · ${esc(s.sub||'General')}</span><b>${s.min} min</b></div>`).join(''):'<div class="mute" style="margin-top:6px">Finished sessions appear here.</div>'}</div>`}
+function journey(i){const br=Math.min(8,1+Math.floor(i.ad/3)),lv=Math.min(40,i.td),bl=Math.min(30,Math.floor(i.tm/60)),days=Math.max(1,Math.round((Date.now()-new Date((S.born||today())+'T00:00'))/864e5)+1),R=n=>{const q=Math.sin(n*127.1)*43758.5;return q-Math.floor(q)},P=[[150,96]];
+let s='<svg viewBox="0 0 300 190" role="img" aria-label="Your personal tree" style="width:100%;height:auto;display:block"><path d="M20 182Q150 168 280 182" stroke="#8a6d4b" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M150 180Q146 140 150 98" stroke="#6b4a33" stroke-width="10" fill="none" stroke-linecap="round"/>';
+for(let b=0;b<br;b++){const sd=b%2?1:-1,x=150+sd*(28+b*7+R(b)*14),y=118-b*7-R(b+5)*10;s+=`<path d="M150 ${158-b*9}Q${150+sd*14} ${y+14} ${x} ${y}" stroke="#6b4a33" stroke-width="3" fill="none" stroke-linecap="round"/>`;P.push([x,y])}
+for(let k=0;k<lv;k++){const p=P[k%P.length],x=p[0]+(R(k+20)-.5)*40,y=p[1]+(R(k+60)-.5)*30;s+=`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="6" ry="3.2" transform="rotate(${Math.round(R(k)*180)} ${x.toFixed(1)} ${y.toFixed(1)})" fill="#6a9a5b"/>`}
+for(let k=0;k<bl;k++){const p=P[(k*3)%P.length],x=p[0]+(R(k+90)-.5)*46,y=p[1]+(R(k+130)-.5)*34;s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.4" fill="#f2b3c6"/>`}
+return`<div class="card" style="margin-top:12px"><b>${S.name?esc(S.name)+'’s tree':'My tree'}</b><div class="mute">Your journey, drawn as a tree. Day ${days} since planting.</div>${s}</svg><div class="mute" style="text-align:center">${br} branch${br>1?'es':''} · ${lv} leaves · ${bl} blossoms</div><div class="mute" style="text-align:center">Branches are active days, leaves are finished tasks, blossoms are hours studied.</div></div>`}
+const tg=(k)=>`<button class="tg ${S[k]?'on':''}" data-act="tgl" data-k="${k}" role="switch" aria-checked="${!!S[k]}"></button>`;
+const sel=(k,opts,lab)=>`<label>${lab}</label><select data-set="${k}" data-num="${typeof D[k]==='number'?1:0}">${opts.map(o=>`<option value="${o[0]}" ${String(S[k])===String(o[0])?'selected':''}>${o[1]}</option>`).join('')}</select>`;
+function profile(){const i=info();return`<div class="hd"><span class="logo">Profile</span><span class="k">設定</span></div>
+${journey(i)}<div class="card"><label>Your name</label><input data-set="name" value="${esc(S.name)}" placeholder="Optional">
+${sel('goal',[[60,'1 hour'],[90,'1.5 hours'],[120,'2 hours'],[180,'3 hours'],[240,'4 hours']],'Daily study goal')}${sel('taskTarget',[[2,'2 tasks'],[3,'3 tasks'],[4,'4 tasks'],[5,'5 tasks'],[6,'6 tasks']],'Daily task target')}</div>
+<div class="card"><b>Island</b>${sel('season',[['auto','Auto (by date)'],['spring','Spring'],['summer','Summer'],['autumn','Autumn'],['winter','Winter']],'Season')}${sel('tod',[['auto','Auto (by time)'],['day','Day'],['dusk','Dusk'],['night','Night']],'Time of day')}${sel('wx',[['auto','Auto'],['clear','Clear'],['petals','Cherry blossoms'],['rain','Rain'],['snow','Snow'],['leaves','Autumn leaves']],'Weather')}</div>
+<div class="card"><b>Timer</b><div class="mute" style="margin-top:4px">Adjust focus and break lengths, or save your own timings, on the Timer screen.</div></div>
+<div class="card"><div class="row sp"><span>Keep screen on while timing</span>${tg('awake')}</div><div class="row sp" style="margin-top:10px"><span>Sound</span>${tg('sound')}</div><div class="row sp" style="margin-top:10px"><span>Gentle session alerts</span>${tg('notify')}</div><div class="row sp" style="margin-top:10px"><span>Reduce motion</span>${tg('reduce')}</div>${sel('theme',[['auto','Match device'],['light','Ivory'],['dark','Pine night']],'Theme')}</div>
+<div class="card"><b>Island progress</b><div class="mute">Level ${i.lvl} · ${NAMES[i.st-1]} · ${i.x} points · ${i.u.size}/${i.DEC.length} decorations. Island progress is never removed.</div></div>
+<div class="card"><b>Backup</b><div class="mute" style="margin:4px 0 8px">Keep a copy of your island and data, so clearing your browser doesn’t lose it.</div><div class="row"><button class="btn alt g" data-act="bk">Show backup</button><button class="btn alt g" data-act="rs">Restore</button></div>${UI.bk!==undefined?`<textarea id="bk" rows="5" style="width:100%;margin-top:8px;font:12px monospace;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px">${esc(UI.bk)}</textarea><div class="mute">Copy this text and keep it somewhere safe. To restore, paste a backup into the box and tap Restore.</div>`:''}</div>
+<div class="card"><b>Data and privacy</b><div class="mute" style="margin:4px 0 10px">Everything stays on this device. No account, no tracking.</div><button class="btn alt" data-act="wipe">${UI.del==='wipe'?'Tap again to erase everything':'Reset all data'}</button></div>`}
+function sheet(){const t=UI.sheet==='new'?{}:S.tasks.find(x=>x.id===UI.sheet)||{};return`<div class="sheet" data-act="close"><div class="card"><h2 style="margin-top:0">${t.id?'Edit task':'New task'}</h2><label>Task</label><input id="f_t" value="${esc(t.title||'')}" placeholder="What needs doing?"><label>Subject</label><input id="f_s" value="${esc(t.subj||'')}" placeholder="e.g. Math"><div class="row"><div class="g"><label>Priority</label><select id="f_p">${['high','med','low'].map(p=>`<option value="${p}" ${(t.pri||'med')===p?'selected':''}>${PR[p][1]}</option>`).join('')}</select></div><div class="g"><label>Due</label><input id="f_d" type="date" value="${t.due||''}"></div></div><div class="row" style="margin-top:14px"><button class="btn alt g" data-act="close">Cancel</button><button class="btn g" data-act="saveT">Save</button></div></div></div>`}
+function render(){const v={home,timer,tasks,stats,profile}[S.tab]();
+$('#app').innerHTML=`<main>${v}</main><nav><div>${[['home','🌸','Home'],['timer','⏱','Timer'],['tasks','✓','Tasks'],['stats','📊','Insights'],['profile','🍃','Profile']].map(a=>`<button class="${S.tab===a[0]?'on':''}" data-act="tab" data-t="${a[0]}"><svg viewBox="0 0 24 24">${IC[a[0]]}</svg>${a[2]}</button>`).join('')}</div></nav>${UI.sheet?sheet():''}`;
+if(UI.bloom){UI.bloom=false;bloom()}
+document.body.className=rm()?'rm':'';if(S.theme==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',S.theme)}
+function bloom(){const i=info(),st=Math.max(i.st,4);$('#ovl').innerHTML=`<div class="ov"><div class="bz bl">${island(st,i.u)}${petals(10)}</div><p>Your efforts are blooming.</p><button class="btn alt" data-act="skip">Skip</button></div>`;clearTimeout(bt);bt=setTimeout(skip,rm()?3000:5200)}
+let bt;function skip(){clearTimeout(bt);$('#ovl').innerHTML=''}
+/* ---------- Productivity Engine: timer ---------- */
+function beep(){if(!S.sound)return;try{const a=new(window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.frequency.value=660;g.gain.setValueAtTime(.12,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+1.2);o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+1.2)}catch(e){}}
+function secs(m){return(m==='focus'?S.focus:m==='short'?S.short:S.long)*60}
+function finish(){T.run=false;wl(0);const m=T.mode;beep();try{if(S.notify&&window.Notification&&Notification.permission==='granted')new Notification('tasklar.',{body:m==='focus'?'Focus session complete.':'Break over.'})}catch(e){}
+if(m==='focus'){S.sessions.push({id:uid(),ts:T.end&&T.end<Date.now()?T.end:Date.now(),min:S.focus,sub:(S.sub||'').trim()});T.mode='short';T.left=secs('short');afterChange('Session complete. A new leaf appeared 🌿')}
+else{T.mode='focus';T.left=secs('focus');toast('Break over. Ready when you are.');save();render()}}
+setInterval(()=>{if(!T.run)return;T.left=Math.max(0,Math.ceil((T.end-Date.now())/1000));
+if(T.left<=0){finish();return}
+if(S.tab==='timer'){const e=$('#tm');if(e){e.textContent=mmss(T.left);$('#arc').setAttribute('stroke-dashoffset',ring().off)}}},250);
+const LN=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.LocalNotifications;
+async function sched(){if(!LN)return;try{await LN.cancel({notifications:[{id:1}]});if(!T.run)return;let p=await LN.checkPermissions();if(p.display!=='granted')p=await LN.requestPermissions();if(p.display!=='granted')return;await LN.schedule({notifications:[{id:1,title:'tasklar.',body:T.mode==='focus'?'Focus session complete. Time for a break.':'Break over. Ready when you are.',schedule:{at:new Date(T.end),allowWhileIdle:true}}]})}catch(e){}}
+let WL=null;async function wl(on){sched();try{if(WL){WL.release();WL=null}if(on&&S.awake&&navigator.wakeLock)WL=await navigator.wakeLock.request('screen')}catch(e){}}
+function bank(){if(T.run)T.left=Math.max(0,Math.ceil((T.end-Date.now())/1000));if(T.mode!=='focus')return 0;const m=Math.floor((secs('focus')-T.left)/60);if(m>=1){S.sessions.push({id:uid(),ts:Date.now(),min:m,sub:(S.sub||'').trim(),part:1});T.left=secs('focus');return m}return 0}
+document.addEventListener('visibilitychange',()=>{if(document.hidden||!T.run)return;T.left=Math.max(0,Math.ceil((T.end-Date.now())/1000));if(T.left<=0)finish();else{wl(1);if(!UI.sheet)render()}});
+setInterval(()=>{document.title=T.run?mmss(T.left)+' · tasklar.':'tasklar. — Sakura Island'},1000);
+/* ---------- Events ---------- */
+document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el)return;if(el.classList.contains('sheet')&&e.target!==el)return;const d=el.dataset,a=d.act;
+if(a==='tab'){S.tab=d.t;UI.del=null;save();render();window.scrollTo(0,0)}
+else if(a==='go'){if(T.run){T.left=Math.max(0,Math.ceil((T.end-Date.now())/1000));T.run=false;save();wl(0);render()}else{T.run=true;T.end=Date.now()+T.left*1000;save();wl(1);try{if(S.notify&&window.Notification&&Notification.permission==='default')Notification.requestPermission()}catch(x){}render()}}
+else if(a==='reset'){const b=bank();T.run=false;T.left=secs(T.mode);wl(0);b?afterChange('Saved '+b+' min of focus'):(save(),render())}
+else if(a==='mode'){const b=bank();T.run=false;T.mode=d.m;T.left=secs(d.m);wl(0);b?afterChange('Saved '+b+' min of focus'):(save(),render())}
+else if(a==='add'){UI.sheet='new';render()}
+else if(a==='edit'){UI.sheet=d.id;render()}
+else if(a==='close'){UI.sheet=null;render()}
+else if(a==='saveT'){const title=$('#f_t').value.trim();if(!title){toast('Give the task a name');return}const v={title,subj:$('#f_s').value.trim(),pri:$('#f_p').value,due:$('#f_d').value};
+if(UI.sheet==='new')S.tasks.push(Object.assign({id:uid(),done:false,firstDone:0},v));else Object.assign(S.tasks.find(x=>x.id===UI.sheet),v);UI.sheet=null;save();render()}
+else if(a==='tog'){const t=S.tasks.find(x=>x.id===d.id);t.done=!t.done;if(t.done&&!t.firstDone){t.firstDone=Date.now();afterChange('Task complete. A small plant appeared 🌱')}else{save();render()}}
+else if(a==='del'){if(UI.del===d.id){S.tasks=S.tasks.filter(x=>x.id!==d.id);UI.del=null;save()}else UI.del=d.id;render()}
+else if(a==='flt'){UI.filter=d.f;render()}else if(a==='rng'){UI.range=d.r;render()}
+else if(a==='tgl'){S[d.k]=!S[d.k];if(d.k==='notify'&&S.notify)try{Notification.requestPermission()}catch(x){}save();render()}
+else if(a==='dur'){const b=bank();T.run=false;S[T.mode]=Math.min(180,Math.max(1,S[T.mode]+(+d.n)));T.left=secs(T.mode);wl(0);b?afterChange('Saved '+b+' min of focus'):(save(),render())}
+else if(a==='pre'){const b=bank(),p=S.presets[+d.k];T.run=false;S.focus=p[0];S.short=p[1];S.long=p[2];T.left=secs(T.mode);wl(0);b?afterChange('Saved '+b+' min of focus'):(save(),render())}
+else if(a==='savepre'){if(!S.presets.some(p=>p[0]===S.focus&&p[1]===S.short&&p[2]===S.long)&&S.presets.length<6){S.presets.push([S.focus,S.short,S.long]);toast('Timing saved')}else toast('Already saved, or the list is full');save();render()}
+else if(a==='prex'){S.presets.splice(+d.k,1);save();render()}
+else if(a==='bk'){const c=Object.assign({},S);delete c.tm;UI.bk=JSON.stringify(c);try{navigator.clipboard.writeText(UI.bk)}catch(x){}toast('Backup ready. Copy it from the box.');render()}
+else if(a==='rs'){const bx=$('#bk');if(!bx){UI.bk='';toast('Paste your backup into the box, then tap Restore');render();return}try{const o=JSON.parse(bx.value);if(!o||!Array.isArray(o.tasks)||!Array.isArray(o.sessions))throw 0;S=Object.assign({},D,o);delete S.tm;T={mode:'focus',run:false,end:0,left:S.focus*60};UI.bk=undefined;save();toast('Backup restored');render()}catch(x){toast('That backup could not be read')}}
+else if(a==='day'){UI.sel=d.d;render()}else if(a==='mo'){const c=UI.cal||new Date();UI.cal=new Date(c.getFullYear(),c.getMonth()+(+d.n),1);UI.sel=null;render()}else if(a==='bloom'){bloom()}else if(a==='skip'){skip()}
+else if(a==='wipe'){if(UI.del==='wipe'){try{localStorage.removeItem(K)}catch(x){}location.reload()}else{UI.del='wipe';render()}}
+else if(a==='onb'){onb(+d.n)}else if(a==='goal'){S.goal=+d.v;save();document.querySelectorAll('[data-act=goal]').forEach(b=>b.classList.toggle('on',b===el))}
+else if(a==='fin'){S.onboarded=true;S.name=($('#nm')||{value:''}).value.trim();save();skip();render()}});
+document.addEventListener('change',e=>{const el=e.target.closest('[data-set]');if(!el)return;const k=el.dataset.set;S[k]=el.dataset.num==='1'?+el.value:el.value;
+if(!T.run&&(k==='focus'||k==='short'||k==='long'))T.left=secs(T.mode);save();if(k!=='name'&&k!=='sub')render()});
+function onb(n){const P=[['🌸','Welcome to tasklar.','Tasks, focus sessions and study hours, all growing a Sakura Island that is yours to keep.'],['🌿','Grow at your pace','Finished tasks and completed focus sessions grow your island. Missed days never take anything away.']];
+if(n<2)$('#ovl').innerHTML=`<div class="ov"><div style="font-size:56px">${P[n][0]}</div><h1>${P[n][1]}</h1><p style="font-size:16px;opacity:1;animation:none;max-width:320px">${P[n][2]}</p><button class="btn" data-act="onb" data-n="${n+1}">Continue</button></div>`;
+else $('#ovl').innerHTML=`<div class="ov"><h1>Set your daily study goal</h1><div class="row" style="flex-wrap:wrap;justify-content:center;margin:10px 0">${[60,120,180].map(v=>`<button class="btn alt${S.goal===v?' on':''}" data-act="goal" data-v="${v}">${v/60} hr</button>`).join('')}</div><input id="nm" placeholder="Your name (optional)" style="max-width:280px;margin:8px 0 16px"><button class="btn" data-act="fin">Begin</button></div>`}
+/* ---------- Boot ---------- */
+$('#ovl').innerHTML='<div class="ov"><div style="font-size:60px">🌸</div><div class="logo wm" style="font-size:52px;color:var(--forest)">tasklar<span style="color:var(--sakura)">.</span></div><div class="mute">Grow Through Focus</div></div>';
+UI.gap=!!S.lastSeen&&(Date.now()-new Date(S.lastSeen+'T00:00'))>1.5*864e5;setTimeout(()=>{UI.gap=false;if(S.tab==='home'&&!UI.sheet)render()},12000);S.born=S.born||today();try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}if(T.run)T.left=Math.max(0,Math.ceil((T.end-Date.now())/1000));render();info();if(T.run&&T.end<=Date.now())finish();else if(T.run)wl(1);
+setTimeout(()=>{skip();if(!S.onboarded)onb(0);else if(info().st>S.stage){S.stage=info().st;save()}S.lastSeen=today();save()},rm()?300:1300);
+</script></body></html>
